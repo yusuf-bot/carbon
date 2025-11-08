@@ -1,0 +1,459 @@
+/* =====================================================
+   Carbon Footprint Dashboard - Compact Layout
+   No scrolling needed - everything fits on screen
+   ===================================================== */
+
+/* Reset & Base */
+.carbon_dashboard {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    padding: 16px;
+    background: #f5f7fa;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== Header ==================== */
+.carbon_dashboard_header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    flex-shrink: 0;
+}
+
+.carbon_dashboard_title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.5px;
+}
+
+.carbon_dashboard_subtitle {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    margin: 0 0 12px 0;
+    font-weight: 300;
+}
+
+/* Period Selector */
+.carbon_period_selector {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.carbon_period_selector button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.carbon_period_selector button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.carbon_period_selector button.active {
+    background: white;
+    color: #667eea;
+    border-color: white;
+}
+
+/* ==================== Loading State ==================== */
+.carbon_loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.carbon_loading i {
+    color: #667eea;
+    margin-bottom: 16px;
+}
+
+/* ==================== Main Content ==================== */
+.carbon_dashboard_content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+/* ==================== Metrics Row ==================== */
+.carbon_metrics_row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* ==================== Metric Cards ==================== */
+.carbon_metric_card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e8ecef;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.carbon_metric_card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.carbon_metric_card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+/* Primary Card - Spans 2 columns */
+.carbon_metric_primary {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.carbon_metric_primary::before {
+    display: none;
+}
+
+.carbon_metric_primary .carbon_metric_value,
+.carbon_metric_primary .carbon_metric_label,
+.carbon_metric_primary .carbon_metric_change {
+    color: white;
+}
+
+/* Scope Cards */
+.carbon_metric_scope1::before {
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+}
+
+.carbon_metric_scope2::before {
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.carbon_metric_scope3::before {
+    background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* Card Content */
+.carbon_metric_icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    opacity: 0.9;
+    line-height: 1;
+}
+
+.carbon_metric_value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 6px 0;
+    letter-spacing: -0.5px;
+}
+
+.carbon_metric_label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+}
+
+.carbon_metric_sublabel {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* Trend Indicators */
+.carbon_metric_change {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.carbon_trend_up {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.carbon_trend_down {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.carbon_trend_neutral {
+    background: rgba(156, 163, 175, 0.1);
+    color: #6b7280;
+}
+
+/* Progress Bar */
+.carbon_progress_bar {
+    width: 100%;
+    height: 6px;
+    background: #e8ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 12px 0 6px 0;
+}
+
+.carbon_progress_fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+/* ==================== Compact Two-Column Layout ==================== */
+.carbon_bottom_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* ==================== Sections ==================== */
+.carbon_section {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8ecef;
+    height: 100%;
+}
+
+.carbon_section_title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+/* ==================== Top Emitters - Compact ==================== */
+.carbon_top_emitters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.carbon_emitter_bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.carbon_emitter_bar:hover {
+    background: linear-gradient(90deg, #f1f5f9 0%, #ffffff 100%);
+    transform: translateX(4px);
+}
+
+.carbon_emitter_label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.9rem;
+}
+
+.carbon_emitter_amount {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 0.95rem;
+}
+
+/* ==================== Table - Compact ==================== */
+.carbon_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+}
+
+.carbon_table thead th {
+    background: #f8fafc;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.carbon_table tbody {
+    display: block;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.carbon_table thead,
+.carbon_table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.carbon_table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.2s ease;
+}
+
+.carbon_table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.carbon_table tbody td {
+    padding: 10px 12px;
+    color: #334155;
+    font-size: 0.85rem;
+}
+
+/* ==================== Quick Actions - Compact ==================== */
+.carbon_quick_actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.carbon_action_btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.carbon_action_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carbon_btn_primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.carbon_btn_success {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.carbon_btn_info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+/* ==================== Scrollbar Styling ==================== */
+.carbon_dashboard_content::-webkit-scrollbar,
+.carbon_top_emitters::-webkit-scrollbar,
+.carbon_table tbody::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.carbon_dashboard_content::-webkit-scrollbar-track,
+.carbon_top_emitters::-webkit-scrollbar-track,
+.carbon_table tbody::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.carbon_dashboard_content::-webkit-scrollbar-thumb,
+.carbon_top_emitters::-webkit-scrollbar-thumb,
+.carbon_table tbody::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.carbon_dashboard_content::-webkit-scrollbar-thumb:hover,
+.carbon_top_emitters::-webkit-scrollbar-thumb:hover,
+.carbon_table tbody::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1200px) {
+    .carbon_metrics_row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .carbon_metric_primary {
+        grid-column: span 2;
+    }
+    
+    .carbon_bottom_row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .carbon_dashboard {
+        padding: 12px;
+    }
+    
+    .carbon_dashboard_header {
+        padding: 16px;
+    }
+    
+    .carbon_dashboard_title {
+        font-size: 1.4rem;
+    }
+    
+    .carbon_metrics_row {
+        grid-template-columns: 1fr;
+    }
+    
+    .carbon_metric_primary {
+        grid-column: span 1;
+    }
+    
+    .carbon_metric_value {
+        font-size: 1.5rem;
+    }
+}

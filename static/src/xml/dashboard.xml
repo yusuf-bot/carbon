@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="carbon_footprint.Dashboard">
+        <div class="carbon_dashboard">
+            <!-- Header -->
+            <div class="carbon_dashboard_header">
+                <h1 class="carbon_dashboard_title">🌱 Carbon Footprint Dashboard</h1>
+                <p class="carbon_dashboard_subtitle">Track, Analyze, and Reduce Your Environmental Impact</p>
+                
+                <div class="carbon_period_selector">
+                    <button t-on-click="() => this.changePeriod('week')" 
+                            t-att-class="{'active': state.currentPeriod === 'week'}">Week</button>
+                    <button t-on-click="() => this.changePeriod('month')" 
+                            t-att-class="{'active': state.currentPeriod === 'month'}">Month</button>
+                    <button t-on-click="() => this.changePeriod('quarter')" 
+                            t-att-class="{'active': state.currentPeriod === 'quarter'}">Quarter</button>
+                    <button t-on-click="() => this.changePeriod('year')" 
+                            t-att-class="{'active': state.currentPeriod === 'year'}">Year</button>
+                    <button t-on-click="() => this.refreshDashboard()" class="btn-refresh">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div t-if="state.isLoading" class="carbon_loading">
+                <i class="fa fa-spinner fa-spin fa-2x"/>
+                <p>Loading dashboard data...</p>
+            </div>
+
+            <!-- Main Content -->
+            <div t-else="" class="carbon_dashboard_content">
+                
+                <!-- Top Metric Cards Row -->
+                <div class="carbon_metrics_row">
+                    <!-- Total Emissions Card - Spans 2 columns -->
+                    <div class="carbon_metric_card carbon_metric_primary" t-on-click="() => this.viewAllEmissions()">
+                        <div>
+                            <div class="carbon_metric_icon">🌍</div>
+                            <div class="carbon_metric_value">
+                                <t t-esc="state.totalEmissions.toLocaleString()"/> kg
+                            </div>
+                            <div class="carbon_metric_label">Total CO2e Emissions</div>
+                        </div>
+                        <div class="carbon_metric_change" t-att-class="getTrendClass(state.monthlyChange)">
+                            <t t-esc="getTrendIcon(state.monthlyChange)"/>
+                            <t t-esc="Math.abs(state.monthlyChange)"/>% vs last period
+                        </div>
+                    </div>
+
+                    <!-- Scope 1 Card -->
+                    <div class="carbon_metric_card carbon_metric_scope1">
+                        <div class="carbon_metric_icon">🏭</div>
+                        <div class="carbon_metric_value">
+                            <t t-esc="state.scope1Emissions.toLocaleString()"/> kg
+                        </div>
+                        <div class="carbon_metric_label">Scope 1 - Direct</div>
+                    </div>
+
+                    <!-- Scope 2 Card -->
+                    <div class="carbon_metric_card carbon_metric_scope2">
+                        <div class="carbon_metric_icon">⚡</div>
+                        <div class="carbon_metric_value">
+                            <t t-esc="state.scope2Emissions.toLocaleString()"/> kg
+                        </div>
+                        <div class="carbon_metric_label">Scope 2 - Energy</div>
+                    </div>
+                </div>
+
+                <!-- Second Row: Scope 3, Targets & Suppliers -->
+                <div class="carbon_metrics_row">
+                    <!-- Scope 3 Card -->
+                    <div class="carbon_metric_card carbon_metric_scope3">
+                        <div class="carbon_metric_icon">🚚</div>
+                        <div class="carbon_metric_value">
+                            <t t-esc="state.scope3Emissions.toLocaleString()"/> kg
+                        </div>
+                        <div class="carbon_metric_label">Scope 3 - Value Chain</div>
+                    </div>
+
+                    <!-- Active Targets Card -->
+                    <div class="carbon_metric_card" t-on-click="() => this.viewAllTargets()">
+                        <div>
+                            <div class="carbon_metric_icon">🎯</div>
+                            <div class="carbon_metric_value">
+                                <t t-esc="state.activeTargets"/>
+                            </div>
+                            <div class="carbon_metric_label">Active Targets</div>
+                        </div>
+                        <div>
+                            <div class="carbon_progress_bar">
+                                <div class="carbon_progress_fill" t-att-style="'width: ' + state.targetProgress + '%'"/>
+                            </div>
+                            <div class="carbon_metric_sublabel">
+                                <t t-esc="state.targetProgress"/>% average progress
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suppliers Card -->
+                    <div class="carbon_metric_card" t-on-click="() => this.viewAllSuppliers()">
+                        <div class="carbon_metric_icon">🏭</div>
+                        <div class="carbon_metric_value">
+                            <t t-esc="state.totalSuppliers"/>
+                        </div>
+                        <div class="carbon_metric_label">Rated Suppliers</div>
+                        <div class="carbon_metric_sublabel">
+                            Avg: <t t-esc="state.avgSupplierRating"/>/100
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Card -->
+                    <div class="carbon_metric_card" style="background: #f8fafc; cursor: default;">
+                        <div class="carbon_quick_actions">
+                            <button class="carbon_action_btn carbon_btn_primary" t-on-click="() => this.createEmission()">
+                                ➕ New
+                            </button>
+                            <button class="carbon_action_btn carbon_btn_success" t-on-click="() => this.openAIAssistant()">
+                                🤖 AI
+                            </button>
+                            <button class="carbon_action_btn carbon_btn_info" t-on-click="() => this.viewAllTargets()">
+                                🎯 Targets
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Two Columns -->
+                <div class="carbon_bottom_row">
+                    <!-- Top Emitters Section -->
+                    <div class="carbon_section">
+                        <h3 class="carbon_section_title">📊 Top Emission Sources</h3>
+                        <div class="carbon_top_emitters">
+                            <t t-foreach="state.topEmitters" t-as="emitter" t-key="emitter.type">
+                                <div class="carbon_emitter_bar">
+                                    <div class="carbon_emitter_label">
+                                        <t t-esc="emitter.type"/>
+                                    </div>
+                                    <div class="carbon_emitter_amount">
+                                        <t t-esc="emitter.amount.toLocaleString()"/> kg
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Recent Emissions Table -->
+                    <div class="carbon_section">
+                        <h3 class="carbon_section_title">📋 Recent Emissions</h3>
+                        <table class="carbon_table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Scope</th>
+                                    <th>Amount (kg)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.recentEmissions" t-as="emission" t-key="emission.id">
+                                    <tr>
+                                        <td><t t-esc="emission.date"/></td>
+                                        <td><t t-esc="emission.typeLabel"/></td>
+                                        <td><t t-esc="emission.scopeLabel"/></td>
+                                        <td><t t-esc="emission.amount.toLocaleString()"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

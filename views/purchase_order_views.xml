@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action for Purchase Orders -->
+    <record id="action_carbon_purchase_order" model="ir.actions.act_window">
+        <field name="name">Purchase Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Purchase Order
+            </p>
+            <p>
+                Track carbon emissions from your purchases
+            </p>
+        </field>
+    </record>
+
+    <!-- Inherit Purchase Order Form -->
+    <record id="view_purchase_order_form_carbon" model="ir.ui.view">
+        <field name="name">purchase.order.form.carbon</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add button to button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_emissions" type="object"
+                        class="oe_stat_button" icon="fa-leaf"
+                        invisible="emission_count == 0">
+                    <field name="emission_count" string="Emissions" widget="statinfo"/>
+                </button>
+            </xpath>
+            
+            <!-- Add carbon analysis button to header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_analyze_carbon_ai" string="Analyze Carbon Impact" 
+                        type="object" class="btn-success" icon="fa-leaf"
+                        invisible="state not in ['draft', 'sent']"/>
+            </xpath>
+            
+            <!-- Add carbon fields after order_line -->
+            <xpath expr="//field[@name='order_line']" position="after">
+                <group name="carbon_footprint" string="Carbon Footprint">
+                    <group>
+                        <field name="estimated_carbon_kg" readonly="1"/>
+                        <field name="carbon_per_currency" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="supplier_sustainability_rating" readonly="1" widget="progressbar"/>
+                        <field name="carbon_calculated" invisible="1"/>
+                    </group>
+                </group>
+                <group name="sustainability" string="Sustainability Notes" 
+                       invisible="not sustainability_notes">
+                    <field name="sustainability_notes" nolabel="1"/>
+                </group>
+            </xpath>
+            
+        </field>
+    </record>
+
+    <!-- Inherit Purchase Order Line Tree -->
+    <record id="view_purchase_order_line_tree_carbon" model="ir.ui.view">
+        <field name="name">purchase.order.line.list.carbon</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add line carbon column -->
+            <xpath expr="//field[@name='price_subtotal']" position="after">
+                <field name="line_carbon_kg" string="Carbon (kg)" 
+                       sum="Total Carbon" optional="hide"/>
+            </xpath>
+            
+        </field>
+    </record>
+
+</odoo>

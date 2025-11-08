@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_carbon_emission_user,carbon.emission.user,model_carbon_emission,base.group_user,1,1,1,0
+access_carbon_emission_manager,carbon.emission.manager,model_carbon_emission,base.group_system,1,1,1,1
+access_carbon_emission_factor_user,carbon.emission.factor.user,model_carbon_emission_factor,base.group_user,1,0,0,0
+access_carbon_emission_factor_manager,carbon.emission.factor.manager,model_carbon_emission_factor,base.group_system,1,1,1,1
+access_carbon_target_user,carbon.target.user,model_carbon_target,base.group_user,1,1,1,0
+access_carbon_target_manager,carbon.target.manager,model_carbon_target,base.group_system,1,1,1,1
+access_sustainability_supplier_rating_user,sustainability.supplier.rating.user,model_sustainability_supplier_rating,base.group_user,1,0,0,0
+access_sustainability_supplier_rating_manager,sustainability.supplier.rating.manager,model_sustainability_supplier_rating,base.group_system,1,1,1,1
+access_carbon_report_user,carbon.report.user,model_carbon_report,base.group_user,1,0,0,0
+access_carbon_report_manager,carbon.report.manager,model_carbon_report,base.group_system,1,1,1,1
+access_ai_query_wizard_user,ai.query.wizard.user,model_ai_query_wizard,base.group_user,1,1,1,1
+access_carbon_certification,access_carbon_certification,model_carbon_certification,carbon_footprint.group_carbon_user,1,1,1,1

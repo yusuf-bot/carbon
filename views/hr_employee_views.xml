@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action for Employees -->
+    <record id="action_carbon_employee" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add an Employee
+            </p>
+            <p>
+                Track employee carbon footprint from commuting and travel
+            </p>
+        </field>
+    </record>
+
+    <!-- Inherit Employee Form -->
+    <record id="view_employee_form_carbon" model="ir.ui.view">
+        <field name="name">hr.employee.form.carbon</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add carbon tracking button to button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_emissions" type="object"
+                        class="oe_stat_button" icon="fa-leaf"
+                        invisible="emission_count == 0">
+                    <field name="emission_count" string="Emissions" widget="statinfo"/>
+                </button>
+            </xpath>
+            
+            <!-- Add carbon fields in a new page/group -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Carbon Footprint" name="carbon_footprint">
+                    <group>
+                        <group string="Commute Information">
+                            <field name="commute_distance_km"/>
+                            <field name="commute_mode"/>
+                            <field name="commute_days_per_week"/>
+                        </group>
+                        <group string="Carbon Impact">
+                            <field name="annual_commute_emissions" readonly="1"/>
+                            <field name="total_carbon_kg" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Travel History">
+                        <field name="emission_count" invisible="1"/>
+                    </group>
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+
+</odoo>

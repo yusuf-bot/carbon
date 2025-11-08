@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    Scheduled actions removed - can be created manually via UI if needed.
+    Go to: Settings > Technical > Automation > Scheduled Actions
+    
+    The error is because Odoo v19 changed the cron job fields.
+    We'll skip this for now and set up manually later.
+    -->
+</odoo>

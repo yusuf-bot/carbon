@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Electricity Emission Factors -->
+        <record id="factor_electricity_uae" model="carbon.emission.factor">
+            <field name="name">Grid Electricity - UAE</field>
+            <field name="category">electricity</field>
+            <field name="emission_factor">0.475</field>
+            <field name="unit">kWh</field>
+            <field name="source">UAE Ministry of Energy 2024</field>
+            <field name="region">United Arab Emirates</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_electricity_us" model="carbon.emission.factor">
+            <field name="name">Grid Electricity - USA Average</field>
+            <field name="category">electricity</field>
+            <field name="emission_factor">0.386</field>
+            <field name="unit">kWh</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">United States</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_electricity_uk" model="carbon.emission.factor">
+            <field name="name">Grid Electricity - UK</field>
+            <field name="category">electricity</field>
+            <field name="emission_factor">0.233</field>
+            <field name="unit">kWh</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">United Kingdom</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Fuel Emission Factors -->
+        <record id="factor_diesel" model="carbon.emission.factor">
+            <field name="name">Diesel Fuel</field>
+            <field name="category">fuel</field>
+            <field name="emission_factor">2.68</field>
+            <field name="unit">liter</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_gasoline" model="carbon.emission.factor">
+            <field name="name">Gasoline/Petrol</field>
+            <field name="category">fuel</field>
+            <field name="emission_factor">2.31</field>
+            <field name="unit">liter</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_natural_gas" model="carbon.emission.factor">
+            <field name="name">Natural Gas</field>
+            <field name="category">fuel</field>
+            <field name="emission_factor">0.185</field>
+            <field name="unit">kWh</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Transportation Emission Factors -->
+        <record id="factor_car_gasoline" model="carbon.emission.factor">
+            <field name="name">Car - Gasoline (Average)</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.171</field>
+            <field name="unit">km</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_car_diesel" model="carbon.emission.factor">
+            <field name="name">Car - Diesel (Average)</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.167</field>
+            <field name="unit">km</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_car_electric" model="carbon.emission.factor">
+            <field name="name">Car - Electric (Grid Average)</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.053</field>
+            <field name="unit">km</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">USA</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_bus" model="carbon.emission.factor">
+            <field name="name">Bus - Public Transport</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.089</field>
+            <field name="unit">km</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_train" model="carbon.emission.factor">
+            <field name="name">Train - National Rail</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.035</field>
+            <field name="unit">km</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_flight_domestic" model="carbon.emission.factor">
+            <field name="name">Flight - Domestic Short Haul</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.255</field>
+            <field name="unit">km</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_flight_international" model="carbon.emission.factor">
+            <field name="name">Flight - International Long Haul</field>
+            <field name="category">transport</field>
+            <field name="emission_factor">0.150</field>
+            <field name="unit">km</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Waste Emission Factors -->
+        <record id="factor_waste_landfill" model="carbon.emission.factor">
+            <field name="name">Waste - Landfill</field>
+            <field name="category">waste</field>
+            <field name="emission_factor">0.580</field>
+            <field name="unit">kg</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_waste_recycling" model="carbon.emission.factor">
+            <field name="name">Waste - Recycling</field>
+            <field name="category">waste</field>
+            <field name="emission_factor">-0.021</field>
+            <field name="unit">kg</field>
+            <field name="source">EPA 2024</field>
+            <field name="region">Global</field>
+            <field name="notes">Negative value represents carbon savings from recycling</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Water Emission Factors -->
+        <record id="factor_water_supply" model="carbon.emission.factor">
+            <field name="name">Water - Supply and Treatment</field>
+            <field name="category">water</field>
+            <field name="emission_factor">0.344</field>
+            <field name="unit">m3</field>
+            <field name="source">UK DEFRA 2024</field>
+            <field name="region">UK</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Material Emission Factors -->
+        <record id="factor_steel" model="carbon.emission.factor">
+            <field name="name">Steel Production</field>
+            <field name="category">material</field>
+            <field name="emission_factor">1.85</field>
+            <field name="unit">kg</field>
+            <field name="source">Industry Average</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_aluminum" model="carbon.emission.factor">
+            <field name="name">Aluminum Production</field>
+            <field name="category">material</field>
+            <field name="emission_factor">11.5</field>
+            <field name="unit">kg</field>
+            <field name="source">Industry Average</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_plastic" model="carbon.emission.factor">
+            <field name="name">Plastic - Virgin PET</field>
+            <field name="category">material</field>
+            <field name="emission_factor">3.5</field>
+            <field name="unit">kg</field>
+            <field name="source">Industry Average</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="factor_paper" model="carbon.emission.factor">
+            <field name="name">Paper Production</field>
+            <field name="category">material</field>
+            <field name="emission_factor">1.04</field>
+            <field name="unit">kg</field>
+            <field name="source">Industry Average</field>
+            <field name="region">Global</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

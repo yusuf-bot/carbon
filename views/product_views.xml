@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action for Products -->
+    <record id="action_carbon_product" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Product
+            </p>
+            <p>
+                Track carbon footprint for your products
+            </p>
+        </field>
+    </record>
+
+    <!-- Inherit Product Template Form -->
+    <record id="view_product_template_form_carbon" model="ir.ui.view">
+        <field name="name">product.template.form.carbon</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add carbon tracking button to button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_emissions" type="object"
+                        class="oe_stat_button" icon="fa-leaf"
+                        invisible="emission_count == 0">
+                    <field name="emission_count" string="Emissions" widget="statinfo"/>
+                </button>
+            </xpath>
+            
+            <!-- Add carbon fields in a new page -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Carbon Footprint" name="carbon_footprint">
+                    <group>
+                        <group string="Carbon Information">
+                            <field name="carbon_per_unit"/>
+                            <field name="carbon_category"/>
+                        </group>
+                        <group string="Sustainability">
+                            <field name="is_sustainable"/>
+                            <field name="sustainability_certification"/>
+                        </group>
+                    </group>
+                    <group string="Production Impact">
+                        <field name="production_carbon_kg" readonly="1"/>
+                        <field name="transport_carbon_kg" readonly="1"/>
+                        <field name="total_carbon_kg" readonly="1"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="carbon_notes" nolabel="1" placeholder="Add sustainability notes..."/>
+                    </group>
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+
+    <!-- Inherit Product Template Tree -->
+    <record id="view_product_template_tree_carbon" model="ir.ui.view">
+        <field name="name">product.template.tree.carbon</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add carbon column -->
+            <xpath expr="//field[@name='list_price']" position="after">
+                <field name="carbon_per_unit" string="Carbon/Unit" optional="hide"/>
+                <field name="is_sustainable" string="Sustainable" optional="hide"/>
+            </xpath>
+            
+        </field>
+    </record>
+
+</odoo>

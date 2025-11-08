@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+        Report Action Definitions
+        Links report templates to models and provides print menu options
+    -->
+
+    <!-- Carbon Emission Report -->
+    <record id="action_report_carbon_emission" model="ir.actions.report">
+        <field name="name">Emission Report</field>
+        <field name="model">carbon.emission</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">carbon_footprint.report_emission_document</field>
+        <field name="report_file">carbon_footprint.report_emission_document</field>
+        <field name="binding_model_id" ref="model_carbon_emission"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- Emission Report Template (Single Record) -->
+    <template id="report_emission_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Carbon Emission Record</h2>
+                        
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Reference:</strong> <t t-esc="o.name"/><br/>
+                                <strong>Date:</strong> <t t-esc="o.date"/><br/>
+                                <strong>Type:</strong> <t t-esc="dict(o._fields['emission_type'].selection).get(o.emission_type)"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Scope:</strong> <t t-esc="dict(o._fields['scope'].selection).get(o.scope)"/><br/>
+                                <strong>Amount:</strong> <t t-esc="o.amount"/> kg CO2e<br/>
+                                <strong>Source:</strong> <t t-esc="dict(o._fields['source'].selection).get(o.source)"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4" t-if="o.description">
+                            <div class="col-12">
+                                <strong>Description:</strong><br/>
+                                <p t-esc="o.description"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4" t-if="o.ai_notes">
+                            <div class="col-12">
+                                <strong>AI Insights:</strong><br/>
+                                <p t-esc="o.ai_notes"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Carbon Target Report -->
+    <record id="action_report_carbon_target" model="ir.actions.report">
+        <field name="name">Target Report</field>
+        <field name="model">carbon.target</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">carbon_footprint.report_target_document</field>
+        <field name="report_file">carbon_footprint.report_target_document</field>
+        <field name="binding_model_id" ref="model_carbon_target"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- Target Report Template -->
+    <template id="report_target_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Carbon Reduction Target</h2>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h3><t t-esc="o.name"/></h3>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Start Date:</strong> <t t-esc="o.start_date"/><br/>
+                                <strong>Target Date:</strong> <t t-esc="o.target_date"/><br/>
+                                <strong>Status:</strong> <t t-esc="dict(o._fields['status'].selection).get(o.status)"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Baseline:</strong> <t t-esc="o.baseline_emissions"/> kg CO2e<br/>
+                                <strong>Target:</strong> <t t-esc="o.target_emissions"/> kg CO2e<br/>
+                                <strong>Reduction:</strong> <t t-esc="'%.1f' % o.reduction_percentage"/>%
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <strong>Current Progress:</strong><br/>
+                                <div class="progress" style="height: 30px;">
+                                    <div class="progress-bar bg-success" role="progressbar" 
+                                         t-attf-style="width: #{o.progress_percentage}%;">
+                                        <t t-esc="'%.1f' % o.progress_percentage"/>%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4" t-if="o.notes">
+                            <div class="col-12">
+                                <strong>Action Plan:</strong><br/>
+                                <div t-raw="o.notes"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Supplier Rating Report -->
+    <record id="action_report_supplier_rating" model="ir.actions.report">
+        <field name="name">Supplier Rating Report</field>
+        <field name="model">sustainability.supplier.rating</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">carbon_footprint.report_supplier_rating_document</field>
+        <field name="report_file">carbon_footprint.report_supplier_rating_document</field>
+        <field name="binding_model_id" ref="model_sustainability_supplier_rating"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- Supplier Rating Template -->
+    <template id="report_supplier_rating_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Supplier Sustainability Rating</h2>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h3><t t-esc="o.supplier_id.name"/></h3>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-3 text-center">
+                                <h1 class="text-success"><t t-esc="'%.0f' % o.overall_score"/></h1>
+                                <p>Overall Score</p>
+                            </div>
+                            <div class="col-3 text-center">
+                                <h2><t t-esc="'%.0f' % o.carbon_score"/></h2>
+                                <p>Carbon</p>
+                            </div>
+                            <div class="col-3 text-center">
+                                <h2><t t-esc="'%.0f' % o.social_score"/></h2>
+                                <p>Social</p>
+                            </div>
+                            <div class="col-3 text-center">
+                                <h2><t t-esc="'%.0f' % o.governance_score"/></h2>
+                                <p>Governance</p>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td><strong>Rating Status</strong></td>
+                                        <td><t t-esc="dict(o._fields['rating_status'].selection).get(o.rating_status)"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Total Orders</strong></td>
+                                        <td><t t-esc="o.total_orders"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Avg Carbon per Order</strong></td>
+                                        <td><t t-esc="'%.2f' % o.average_carbon_per_order"/> kg CO2e</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Last Audit</strong></td>
+                                        <td><t t-esc="o.last_audit_date or 'N/A'"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4" t-if="o.certification_ids">
+                            <div class="col-12">
+                                <strong>Certifications:</strong><br/>
+                                <ul>
+                                    <t t-foreach="o.certification_ids" t-as="cert">
+                                        <li><t t-esc="cert.name"/></li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_supplier_rating_list" model="ir.ui.view">
+        <field name="name">sustainability.supplier.rating.list</field>
+        <field name="model">sustainability.supplier.rating</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Sustainability Ratings">
+                <field name="supplier_id"/>
+                <field name="overall_score" widget="progressbar"/>
+                <field name="rating_status" 
+                       decoration-success="rating_status == 'excellent'" 
+                       decoration-info="rating_status == 'good'"
+                       decoration-warning="rating_status == 'fair'"
+                       decoration-danger="rating_status == 'poor'"/>
+                <field name="carbon_score"/>
+                <field name="social_score"/>
+                <field name="governance_score"/>
+                <field name="total_orders"/>
+                <field name="last_audit_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_supplier_rating_kanban" model="ir.ui.view">
+        <field name="name">sustainability.supplier.rating.kanban</field>
+        <field name="model">sustainability.supplier.rating</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="supplier_id"/>
+                <field name="overall_score"/>
+                <field name="rating_status"/>
+                <field name="color"/>
+                <field name="total_orders"/>
+                <field name="average_carbon_per_order"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top mb-2">
+                                    <div class="o_kanban_record_headings">
+                                        <strong><field name="supplier_id"/></strong>
+                                    </div>
+                                    <div>
+                                        <span t-if="record.rating_status.raw_value == 'excellent'" 
+                                              class="badge badge-success">Excellent</span>
+                                        <span t-elif="record.rating_status.raw_value == 'good'" 
+                                              class="badge badge-info">Good</span>
+                                        <span t-elif="record.rating_status.raw_value == 'fair'" 
+                                              class="badge badge-warning">Fair</span>
+                                        <span t-elif="record.rating_status.raw_value == 'poor'" 
+                                              class="badge badge-danger">Poor</span>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div class="mb-2">
+                                        <strong>Overall Score</strong><br/>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" role="progressbar" 
+                                                 t-attf-style="width: {{record.overall_score.raw_value}}%">
+                                                <t t-esc="Math.round(record.overall_score.raw_value)"/>%
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-6">
+                                            <i class="fa fa-shopping-cart"/> 
+                                            <t t-esc="record.total_orders.value"/> orders
+                                        </div>
+                                        <div class="col-6">
+                                            <i class="fa fa-leaf"/> 
+                                            <t t-esc="Math.round(record.average_carbon_per_order.value)"/> kg/order
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Form View - FIXED LAYOUT -->
+    <record id="view_supplier_rating_form" model="ir.ui.view">
+        <field name="name">sustainability.supplier.rating.form</field>
+        <field name="model">sustainability.supplier.rating</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Sustainability Rating">
+                <header>
+                    <button name="action_analyze_with_ai" string="Analyze with AI" 
+                            type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_purchase_orders" type="object"
+                                class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="total_orders" string="Orders" widget="statinfo"/>
+                        </button>
+                    </div>
+                    
+                    <widget name="web_ribbon" title="Excellent" bg_color="bg-success" 
+                            invisible="rating_status != 'excellent'"/>
+                    <widget name="web_ribbon" title="Poor" bg_color="bg-danger" 
+                            invisible="rating_status != 'poor'"/>
+                    
+                    <field name="color" invisible="1"/>
+                    
+                    <div class="oe_title">
+                        <label for="supplier_id" class="oe_edit_only"/>
+                        <h1>
+                            <field name="supplier_id" placeholder="Select supplier..."/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Scores (0-100)">
+                            <field name="overall_score" widget="progressbar"/>
+                            <field name="rating_status" readonly="1"/>
+                            <field name="carbon_score"/>
+                            <field name="social_score"/>
+                            <field name="governance_score"/>
+                        </group>
+                        <group string="Performance Metrics">
+                            <field name="average_carbon_per_order"/>
+                            <field name="last_audit_date"/>
+                            <field name="next_audit_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Certifications" colspan="2">
+                        <field name="certification_ids" widget="many2many_tags" nolabel="1"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Auditor Notes">
+                            <field name="auditor_notes" placeholder="Audit findings and observations..."/>
+                        </page>
+                        <page string="AI Analysis &amp; Improvement Notes">
+                            <field name="notes" placeholder="AI-generated analysis and suggestions..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_supplier_rating" model="ir.actions.act_window">
+        <field name="name">Supplier Sustainability Ratings</field>
+        <field name="res_model">sustainability.supplier.rating</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="view_supplier_rating_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Rate your first supplier
+            </p>
+            <p>
+                Track and manage supplier sustainability performance.
+            </p>
+        </field>
+    </record>
+
+    <!-- Certification Views -->
+    <record id="view_carbon_certification_list" model="ir.ui.view">
+        <field name="name">carbon.certification.list</field>
+        <field name="model">carbon.certification</field>
+        <field name="arch" type="xml">
+            <list string="Certifications" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="issuing_body"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_carbon_certification_form" model="ir.ui.view">
+        <field name="name">carbon.certification.form</field>
+        <field name="model">carbon.certification</field>
+        <field name="arch" type="xml">
+            <form string="Certification">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="issuing_body"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_carbon_certification" model="ir.actions.act_window">
+        <field name="name">Sustainability Certifications</field>
+        <field name="res_model">carbon.certification</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_carbon_certification_list"/>
+    </record>
+</odoo>

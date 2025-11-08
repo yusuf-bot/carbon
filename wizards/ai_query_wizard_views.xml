@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form -->
+    <record id="view_ai_query_wizard_form" model="ir.ui.view">
+        <field name="name">ai.query.wizard.form</field>
+        <field name="model">ai.query.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ask AI About Carbon Data">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <strong>💡 AI Assistant</strong><br/>
+                        Ask questions about your carbon emissions data and get AI-powered insights.
+                    </div>
+                    
+                    <group>
+                        <field name="query" nolabel="1" 
+                               placeholder="e.g., What are our top 3 emission sources this month?"/>
+                    </group>
+                    
+                    <group>
+                        <field name="include_context"/>
+                        <field name="context_period_days" 
+                               invisible="not include_context"/>
+                    </group>
+                    
+                    <group string="AI Response" invisible="not response">
+                        <field name="response" nolabel="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_ask_ai" string="Ask AI" 
+                            type="object" class="btn-primary"/>
+                    <button name="action_clear" string="Clear" 
+                            type="object" class="btn-secondary"
+                            invisible="not response"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ai_query_wizard" model="ir.actions.act_window">
+        <field name="name">Ask AI Assistant</field>
+        <field name="res_model">ai.query.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

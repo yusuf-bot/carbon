@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_carbon_root"
+              name="Carbon Management"
+              sequence="10"
+              web_icon="carbon_footprint,static/description/icon.png"/>
+
+    <!-- Dashboard -->
+    <menuitem id="menu_carbon_dashboard"
+              name="Dashboard"
+              parent="menu_carbon_root"
+              action="action_carbon_dashboard"
+              sequence="1"/>
+
+    <!-- Emissions Tracking -->
+    <menuitem id="menu_carbon_tracking"
+              name="Emissions"
+              parent="menu_carbon_root"
+              sequence="10"/>
+
+    <menuitem id="menu_carbon_emission"
+              name="All Emissions"
+              parent="menu_carbon_tracking"
+              action="action_carbon_emission"
+              sequence="1"/>
+
+    <menuitem id="menu_carbon_emission_factors"
+              name="Emission Factors"
+              parent="menu_carbon_tracking"
+              action="action_carbon_emission_factor"
+              sequence="2"/>
+
+    <menuitem id="menu_carbon_purchases"
+              name="Purchases"
+              parent="menu_carbon_root"
+              action="action_carbon_purchase_order"
+              sequence="15"/>
+
+    <!-- Products -->
+    <menuitem id="menu_carbon_products"
+              name="Products"
+              parent="menu_carbon_root"
+              action="action_carbon_product"
+              sequence="16"/>
+
+    <!-- Employees -->
+    <menuitem id="menu_carbon_employees"
+              name="Employees"
+              parent="menu_carbon_root"
+              action="action_carbon_employee"
+              sequence="17"/>
+
+    <!-- Invoices -->
+    <menuitem id="menu_carbon_invoices"
+              name="Invoices"
+              parent="menu_carbon_root"
+              action="action_carbon_invoice"
+              sequence="18"/>
+
+    <!-- Targets & Goals -->
+    <menuitem id="menu_carbon_targets"
+              name="Reduction Targets"
+              parent="menu_carbon_root"
+              action="action_carbon_target"
+              sequence="20"/>
+
+    <!-- Suppliers -->
+    <menuitem id="menu_carbon_suppliers"
+              name="Supplier Ratings"
+              parent="menu_carbon_root"
+              action="action_supplier_rating"
+              sequence="30"/>
+
+    <!-- Reports -->
+    <menuitem id="menu_carbon_reports"
+              name="Reports"
+              parent="menu_carbon_root"
+              action="action_carbon_report"
+              sequence="40"/>
+
+    <!-- AI Assistant -->
+    <menuitem id="menu_carbon_ai"
+              name="AI Assistant"
+              parent="menu_carbon_root"
+              action="action_ai_query_wizard"
+              sequence="50"/>
+
+    <!-- Configuration - MOVED HERE BEFORE it's referenced -->
+    <menuitem id="menu_carbon_config"
+              name="Configuration"
+              parent="menu_carbon_root"
+              sequence="100"/>
+
+    <!-- Certifications -->
+
+
+</odoo>
